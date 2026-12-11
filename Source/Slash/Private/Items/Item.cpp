@@ -4,7 +4,7 @@
 #include "Items/Item.h"
 #include "Slash/DebugMacros.h"
 
-AItem::AItem()
+AItem::AItem() : Amplitude(0.25f), TimeConstant(5.f)
 {
 	PrimaryActorTick.bCanEverTick = true;
 }
@@ -12,18 +12,21 @@ AItem::AItem()
 void AItem::BeginPlay()
 {
 	Super::BeginPlay();
-
-	UWorld* World = GetWorld();
-	FVector Location = GetActorLocation();
-	FVector Forward = GetActorForwardVector();
-	
-	DRAW_SPHERE(Location)
-	//DRAW_LINE(Location, Location + Forward * 100.f)
-	//DRAW_POINT(Location + Forward * 100.f)
-	DRAW_VECTOR(Location, Location + Forward * 100.f)
 }
 
+// DeltaTime is seconds per frame
 void AItem::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	
+	RunningTime += DeltaTime;
+
+	// Amplitude of a sine wave is the maximum displacement from its equilibrium (centre) postion
+	float DeltaZ = Amplitude * FMath::Sin(RunningTime * TimeConstant);
+
+	AddActorWorldOffset(FVector(0.f, 0.f, DeltaZ));
+
+
+	DRAW_SPHERE_SingleFrame(GetActorLocation())
+	DRAW_VECTOR_SingleFrame(GetActorLocation(), GetActorLocation() + GetActorForwardVector() * 100.f)
 }
