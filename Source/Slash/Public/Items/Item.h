@@ -18,8 +18,32 @@ public:
 protected:
 	virtual void BeginPlay() override;
 
-private:
-	float RunningTime;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Sine Paremeters")
 	float Amplitude;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Sine Paremeters")
 	float TimeConstant;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Sine Paremeters")
+	float RunningTime;
+
+	UFUNCTION(BlueprintPure)
+	float TransformedSin();
+
+	UFUNCTION(BlueprintPure)
+	float TransformedCos();
+
+	template<typename T>
+	T Avg(T First, T Second);
+
+private:
+	UPROPERTY(VisibleAnywhere)
+	UStaticMeshComponent* ItemMesh;
+
 };
+
+template<typename T>
+inline T AItem::Avg(T First, T Second)
+{
+	return (First + Second) / 2;
+}
