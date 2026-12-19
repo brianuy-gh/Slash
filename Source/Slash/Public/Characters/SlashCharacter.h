@@ -10,9 +10,9 @@
 /** Forward declaration */
 class UInputMappingContext;
 class UInputAction;
-
 class USpringArmComponent;
 class UCameraComponent;
+class UStaticMeshComponent;
 
 
 UCLASS()
@@ -37,16 +37,19 @@ protected:
 	UPROPERTY(EditAnywhere, Category = Input)
 	TObjectPtr<UInputAction> LookAction;
 
-
 	// Callbacks
 	void Move(const FInputActionValue& Value);
 	void Look(const FInputActionValue& Value);
 private:
-
-	UPROPERTY(EditAnywhere)
+	// Camera spring
+	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<USpringArmComponent> CameraBoom;
 
-	UPROPERTY(EditAnywhere)
+	// Camera
+	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<UCameraComponent> ViewCamera;
 
+	// Equipment
+	UPROPERTY(VisibleAnywhere, Category = Equipment)
+	TObjectPtr<UStaticMeshComponent> Helment;
 };
