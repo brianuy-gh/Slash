@@ -51,5 +51,5 @@ private:
 
 	// Equipment
 	UPROPERTY(VisibleAnywhere, Category = Equipment)
-	TObjectPtr<UStaticMeshComponent> Helment;
+	TObjectPtr<UStaticMeshComponent> Helmet;
 };

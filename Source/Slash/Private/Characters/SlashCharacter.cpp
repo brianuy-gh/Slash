@@ -32,9 +32,9 @@ ASlashCharacter::ASlashCharacter()
 	ViewCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("ViewCamera"));
 	ViewCamera->SetupAttachment(CameraBoom);
 
-	Helment = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Helment"));
-	Helment->SetupAttachment(GetMesh(), FName("SOC_head"));
-	Helment->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Helmet = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Helmet"));
+	Helmet->SetupAttachment(GetMesh(), FName("SOC_head"));
+	Helmet->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
 }
 
